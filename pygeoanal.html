@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Irisan Kerucut — SymPy, KaTeX, GeoGebra</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+:root{--bg:#eef2f4;--card:#fff;--ink:#12263a;--mute:#5b6b7a;--line:#cdd7de;--acc:#2b4acb;--acc2:#b9770e;--code:#0f1d2b;--codeink:#d7e4f0;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1720;--card:#16222e;--ink:#e3ecf3;--mute:#93a4b3;--line:#2a3a49;--acc:#7f9bff;--acc2:#e0a63a;--err:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+header{padding:18px 22px 6px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between}
+h1{margin:0;font:700 1.45rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.2px}
+header p{margin:2px 0 0;color:var(--mute)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{cursor:pointer}button.go{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:wait}
+button:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:12px 22px 22px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;min-width:0}
+h2{margin:0 0 8px;font-size:1rem}
+#stat{font-size:.85rem;color:var(--mute)}
+textarea{width:100%;height:270px;resize:vertical;background:var(--code);color:var(--codeink);border:1px solid var(--line);border-radius:6px;padding:10px;font:13px/1.5 ui-monospace,Consolas,monospace;tab-size:4}
+#out{margin-top:12px;max-height:520px;overflow:auto}
+.tx{border-left:3px solid var(--acc);padding:2px 8px;margin:6px 0;overflow-x:auto}
+.judul{font-weight:700;color:var(--acc2);margin:12px 0 2px;font-size:1.05rem}
+.stdout{font:13px ui-monospace,Consolas,monospace;white-space:pre-wrap;margin:4px 0}
+.err{color:var(--err);font:13px ui-monospace,Consolas,monospace;white-space:pre-wrap}
+#ggb{width:100%;height:520px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+table{border-collapse:collapse;width:100%;margin-top:6px;font-size:.88rem}
+td,th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+code{font:12.5px ui-monospace,Consolas,monospace;background:var(--bg);padding:1px 5px;border-radius:4px}
+.api li{margin:3px 0}
+footer{padding:0 22px 18px;color:var(--mute);font-size:.85rem}
+
+/* ===== Brand animasi LocYuBernard.online ===== */
+a.brand{display:inline-block;position:relative;margin:8px 12px 12px 8px;padding:5px 16px;font:800 1.1rem/1.2 Georgia,"Times New Roman",serif;letter-spacing:.5px;text-decoration:none}
+.brand b{display:inline-block;font-weight:inherit;color:var(--acc);opacity:0;transform:translateY(.8em) rotate(-8deg);
+  animation:masuk .6s cubic-bezier(.2,.8,.2,1) forwards,gelombang 2.4s ease-in-out infinite;
+  animation-delay:calc(var(--i)*60ms),calc(1.4s + var(--i)*90ms)}
+.brand .dom b{font-weight:600}
+.orbit{position:absolute;inset:-2px -6px;border:1.5px dashed var(--line);border-radius:50%;opacity:0;animation:muncul .8s 1.2s forwards}
+.orbit::before,.orbit::after{content:"";position:absolute;top:50%;width:4px;height:4px;border-radius:50%;background:var(--acc);transform:translate(-50%,-50%)}
+.orbit::before{left:30%}.orbit::after{left:70%}
+.orbit i{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 8px var(--acc2);transform:translate(-50%,-50%);
+  animation:ox 3s cubic-bezier(.37,0,.63,1) infinite alternate,oy 3s cubic-bezier(.37,0,.63,1) -1.5s infinite alternate}
+@keyframes masuk{to{opacity:1;transform:none}}
+@keyframes muncul{to{opacity:1}}
+@keyframes gelombang{0%,100%{color:var(--acc);text-shadow:none}50%{color:var(--acc2);text-shadow:0 0 10px color-mix(in srgb,var(--acc2) 55%,transparent)}}
+@keyframes ox{from{left:0}to{left:100%}}
+@keyframes oy{from{top:0}to{top:100%}}
+@media (prefers-reduced-motion:reduce){
+  .brand *,.orbit,.orbit i{animation:none!important}
+  .brand b,.orbit{opacity:1;transform:none}
+  .orbit i{left:100%;top:50%}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <a class="brand" href="https://locyubernard.online" target="_blank" rel="noopener" aria-label="LocYuBernard.online">
+      <span class="orbit" aria-hidden="true"><i></i></span>
+      <span class="teks" aria-hidden="true"><b style="--i:0">L</b><b style="--i:1">o</b><b style="--i:2">c</b><b style="--i:3">Y</b><b style="--i:4">u</b><b style="--i:5">B</b><b style="--i:6">e</b><b style="--i:7">r</b><b style="--i:8">n</b><b style="--i:9">a</b><b style="--i:10">r</b><b style="--i:11">d</b><span class="dom"><b style="--i:12">.</b><b style="--i:13">o</b><b style="--i:14">n</b><b style="--i:15">l</b><b style="--i:16">i</b><b style="--i:17">n</b><b style="--i:18">e</b></span></span>
+    </a>
+    <h1>Lab Irisan Kerucut</h1>
+    <p>Tulis kode SymPy, lihat langkah analisis dalam LaTeX, dan amati kurvanya di GeoGebra.</p>
+  </div>
+  <div class="bar">
+    <label for="contoh">Contoh</label>
+    <select id="contoh"></select>
+    <button class="go" id="run" disabled>Jalankan (Ctrl+Enter)</button>
+    <button id="clr">Bersihkan</button>
+  </div>
+</header>
+<main>
+  <div>
+    <section>
+      <h2>Editor Python <span id="stat">· memuat…</span></h2>
+      <textarea id="code" spellcheck="false" aria-label="Editor Python"></textarea>
+      <div id="out" aria-live="polite"></div>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Grafik GeoGebra</h2>
+      <div id="ggb"></div>
+    </section>
+    <section style="margin-top:16px">
+      <h2>Klasifikasi dan fungsi bantu</h2>
+      <table>
+        <tr><th>Syarat</th><th>Jenis konik</th><th>Bentuk baku</th></tr>
+        <tr><td data-tex="B^2-4AC<0"></td><td>Elips / lingkaran</td><td data-tex="\frac{X'^2}{a^2}+\frac{Y'^2}{b^2}=1"></td></tr>
+        <tr><td data-tex="B^2-4AC=0"></td><td>Parabola</td><td data-tex="X'^2=4pY'"></td></tr>
+        <tr><td data-tex="B^2-4AC>0"></td><td>Hiperbola</td><td data-tex="\frac{X'^2}{a^2}-\frac{Y'^2}{b^2}=1"></td></tr>
+      </table>
+      <p style="margin:8px 0 4px">Konik merosot terdeteksi dari <span data-tex="\Delta=0"></span> (determinan matriks 3×3).</p>
+      <ul class="api">
+        <li><code>analisis(ekspresi)</code> — analisis lengkap persamaan <code>ekspresi = 0</code> dan gambarkan.</li>
+        <li><code>tex(objek, 'label')</code> — tampilkan objek SymPy atau string LaTeX.</li>
+        <li><code>teks('...')</code> dan <code>judul('...')</code> — keluaran teks.</li>
+        <li><code>ggb('perintah')</code>, <code>titik('A',(1,2))</code>, <code>hapus()</code> — kendalikan GeoGebra.</li>
+        <li><code>_gg('tipe', parameter)</code> — panggil metode ggbApplet, mis. <code>_gg('setColor','A',255,0,0)</code>.</li>
+        <li><code>_lateks('A')</code> — ambil string LaTeX objek GeoGebra.</li>
+        <li><code>tampil_lateks('teks1','A',3,2)</code> — tampilkan LaTeX objek A di GeoGebra pada posisi (3, 2).</li>
+      </ul>
+    </section>
+  </div>
+</main>
+<footer>Materi: Martin Bernard, M.Pd. — IKIP Siliwangi. Butuh koneksi internet saat pertama dibuka (Pyodide, SymPy, KaTeX, GeoGebra).</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+<script src="https://www.geogebra.org/apps/deployggb.js"></script>
+<script>
+const PRELUDE = String.raw`
+from sympy import *
+from js import show_tex, show_text, ggb_cmd, ggb_reset, ggb_zoom, ggb_coba, ggb_lateks, ggb_latekspos, warna, ukuran
+x, y = symbols('x y')
+
+def tex(e, label=''):
+    s = e if isinstance(e, str) else latex(e)
+    show_tex((r'\text{' + label + r'}\;' if label else '') + s)
+
+def teks(t): show_text(str(t))
+def judul(t): show_text(str(t), 'judul')
+def gg(e): return str(e).replace('**', '^')
+def ggb(c): ggb_cmd(c)
+def _gg(tipe,*par): return ggb_coba(tipe,*par)
+def _warna(*par): return warna(*par)
+def _ukurantitik(*par):return ukuran(*par)
+def nilai(ob): return _gg("getValue",ob)
+def sbx(ob):return _gg("getXcoord",ob)
+def sby(ob):return _gg("getYcoord",ob)
+def _lateks(c): return ggb_lateks('getLaTeXString',c)
+def tampil_lateks(nama,c,*pos): return ggb_latekspos(nama,c,*pos)
+def hapus(): ggb_reset()
+def _f(v): return float(N(v, 12))
+def _T(m): return latex(Tuple(*[simplify(t) for t in m]))
+def titik(n, p): ggb(f"{n}=({_f(p[0])},{_f(p[1])})")
+def garis(n, p, v): ggb(f"{n}=Line(({_f(p[0])},{_f(p[1])}),({_f(p[0]+v[0])},{_f(p[1]+v[1])}))")
+def lingkaran(n,p,r): ggb(f"{n}=Circle({p},{_f(r)})")
+def titikpotong(n,p,r): ggb(f"{n}=Intersect({p},{r})")
+def ruas(n,p,q): ggb(f"{n}=Segment({p},{q})")
+def garis1(n,p,q): ggb(f"{n}=Line({p},{q})")
+def paralel(n,ttk,gr): ggb(f"{n}=PerpendicularLine({ttk},PerpendicularLine({ttk},{gr}))")
+def tegaklurus(n,ttk,gr): ggb(f"{n}=PerpendicularLine({ttk},{gr})")
+def analisis(expr, gambar=True):
+    if isinstance(expr, Equality): expr = expr.lhs - expr.rhs
+    expr = expand(sympify(expr))
+    P = Poly(expr, x, y)
+    A, B, C, D, E, F = [P.coeff_monomial(m) for m in (x**2, x*y, y**2, x, y, 1)]
+    tex(Eq(expr, 0), 'Persamaan umum:')
+    tex(r'(A,B,C,D,E,F)=' + latex(Tuple(A, B, C, D, E, F)))
+    dk = simplify(B**2 - 4*A*C)
+    dl = simplify(Matrix([[A, B/2, D/2], [B/2, C, E/2], [D/2, E/2, F]]).det())
+    tex(r'B^2-4AC=' + latex(dk) + r',\qquad \Delta=' + latex(dl))
+    if dk < 0:
+        if dl == 0: jenis, mer = 'Titik (elips merosot)', True
+        elif dl*(A+C) > 0: jenis, mer = 'Himpunan kosong (elips imajiner)', True
+        elif B == 0 and A == C: jenis, mer = 'Lingkaran', False
+        else: jenis, mer = 'Elips', False
+    elif dk == 0:
+        jenis, mer = ('Garis (parabola merosot)', True) if dl == 0 else ('Parabola', False)
+    else:
+        jenis, mer = ('Dua garis berpotongan (hiperbola merosot)', True) if dl == 0 else ('Hiperbola', False)
+    judul('Jenis: ' + jenis)
+    if gambar:
+        ggb_reset()
+        ggb('konik: ' + gg(expr) + '=0')
+        ggb('SetColor(konik,"Blue")'); ggb('SetLineThickness(konik,5)')
+    if mer: return
+    if B != 0:
+        th = simplify(atan2(B, A - C) / 2)
+        tex(r'\theta=\tfrac12\operatorname{atan2}(B,A-C)=' + latex(th) + r'\approx ' + f'{_f(th*180/pi):.2f}' + r'^\circ', 'Rotasi sumbu:')
+    pairs = []
+    for val, m, vs in Matrix([[A, B/2], [B/2, C]]).eigenvects():
+        for v in vs: pairs.append((simplify(val), simplify(v / v.norm())))
+    if dk != 0:
+        sol = solve([2*A*x + B*y + D, B*x + 2*C*y + E], [x, y], dict=True)[0]
+        c0 = Matrix([sol[x], sol[y]])
+        tex(r'(x_0,y_0)=' + _T(c0), 'Pusat:')
+        Fp = simplify(F + (D*c0[0] + E*c0[1]) / 2)
+        (l1, u1), (l2, u2) = pairs
+        tex(latex(l1) + r"X'^2+(" + latex(l2) + r")Y'^2+(" + latex(Fp) + r")=0", "Setelah translasi dan rotasi (X', Y'):")
+        s1, s2 = simplify(-Fp/l1), simplify(-Fp/l2)
+        if dk < 0:
+            if s1 < s2: s1, s2, u1, u2 = s2, s1, u2, u1
+            a, b = sqrt(s1), sqrt(s2)
+            cf = sqrt(s1 - s2); e = simplify(cf / a)
+            if jenis == 'Lingkaran':
+                tex(r"X'^2+Y'^2=" + latex(s1) + r",\quad r=" + latex(simplify(a)), 'Bentuk baku:')
+            else:
+                tex(r"\frac{X'^2}{" + latex(s1) + r"}+\frac{Y'^2}{" + latex(s2) + r"}=1", 'Bentuk baku:')
+                tex(r'a=' + latex(simplify(a)) + r',\ b=' + latex(simplify(b)) + r',\ c=' + latex(simplify(cf)) + r',\ e=' + latex(e), 'Unsur:')
+                tex(_T(c0 + cf*u1) + r'\ \text{dan}\ ' + _T(c0 - cf*u1), 'Fokus:')
+                tex(_T(c0 + a*u1) + r'\ \text{dan}\ ' + _T(c0 - a*u1), 'Puncak utama:')
+                tex(r'\text{panjang sumbu mayor}=' + latex(simplify(2*a)) + r',\ \text{minor}=' + latex(simplify(2*b)))
+            if gambar:
+                titik('Pusat', c0)
+                if jenis == 'Elips':
+                    titik('F_1', c0 + cf*u1); titik('F_2', c0 - cf*u1)
+                    titik('V_1', c0 + a*u1); titik('V_2', c0 - a*u1)
+                    titik('W_1', c0 + b*u2); titik('W_2', c0 - b*u2)
+                    ds = a/e
+                    garis('direktriks_1', c0 + ds*u1, u2); garis('direktriks_2', c0 - ds*u1, u2)
+                ggb_zoom(_f(c0[0]), _f(c0[1]), _f(1.5*a) + 1)
+        else:
+            if s1 > 0: ut, uc, at2, bt2 = u1, u2, s1, -s2
+            else: ut, uc, at2, bt2 = u2, u1, s2, -s1
+            a, b, cf = sqrt(at2), sqrt(bt2), sqrt(at2 + bt2); e = simplify(cf / a)
+            tex(r"\frac{X'^2}{" + latex(at2) + r"}-\frac{Y'^2}{" + latex(bt2) + r"}=1", 'Bentuk baku:')
+            tex(r'a=' + latex(simplify(a)) + r',\ b=' + latex(simplify(b)) + r',\ c=' + latex(simplify(cf)) + r',\ e=' + latex(e), 'Unsur:')
+            tex(_T(c0 + cf*ut) + r'\ \text{dan}\ ' + _T(c0 - cf*ut), 'Fokus:')
+            tex(_T(c0 + a*ut) + r'\ \text{dan}\ ' + _T(c0 - a*ut), 'Puncak:')
+            tex(r"Y'=\pm " + latex(simplify(b/a)) + r"\,X'", 'Asimtot:')
+            if gambar:
+                titik('Pusat', c0)
+                titik('F_1', c0 + cf*ut); titik('F_2', c0 - cf*ut)
+                titik('V_1', c0 + a*ut); titik('V_2', c0 - a*ut)
+                garis('asimtot_1', c0, a*ut + b*uc); garis('asimtot_2', c0, a*ut - b*uc)
+                ggb('SetLineStyle(asimtot_1,1)'); ggb('SetLineStyle(asimtot_2,1)')
+                ggb_zoom(_f(c0[0]), _f(c0[1]), _f(1.4*cf) + 1)
+    else:
+        l1, u1 = [p for p in pairs if p[0] != 0][0]
+        u2 = [p for p in pairs if p[0] == 0][0][1]
+        g = Matrix([D, E])
+        pp, qq = simplify(g.dot(u1)), simplify(g.dot(u2))
+        X0 = -pp / (2*l1)
+        Y0 = -(F - pp**2 / (4*l1)) / qq
+        V = (X0*u1 + Y0*u2).applyfunc(simplify)
+        fp = simplify(-qq / (4*l1))
+        Fo = (V + fp*u2).applyfunc(simplify)
+        tex(r"X'^2=4pY',\quad p=" + latex(fp), 'Bentuk baku:')
+        tex(_T(V), 'Puncak:'); tex(_T(Fo), 'Fokus:')
+        Q = V - fp*u2
+        tex(latex(Eq(expand(u2[0]*(x - Q[0]) + u2[1]*(y - Q[1])), 0)), 'Direktriks:')
+        tex(latex(Eq(expand(u1[0]*(x - V[0]) + u1[1]*(y - V[1])), 0)), 'Sumbu simetri:')
+        tex(r'e=1,\quad \text{panjang latus rectum}=' + latex(simplify(4*abs(fp))))
+        if gambar:
+            titik('Puncak', V); titik('F', Fo)
+            garis('direktriks', Q, u1); garis('sumbu', V, u2)
+            ggb('SetLineStyle(sumbu,1)')
+            ggb_zoom(_f(V[0]), _f(V[1]), 6*max(_f(abs(fp)), 1.0) + 2)
+`;
+
+const CONTOH = {
+ 'Elips': `# Elips: 4x² + 9y² − 16x + 18y − 11 = 0
+analisis(4*x**2 + 9*y**2 - 16*x + 18*y - 11)`,
+ 'Hiperbola': `# Hiperbola: x² − 4y² − 2x + 16y − 19 = 0
+analisis(x**2 - 4*y**2 - 2*x + 16*y - 19)`,
+ 'Parabola': `# Parabola: y² − 4y − 8x + 20 = 0
+analisis(y**2 - 4*y - 8*x + 20)`,
+ 'Lingkaran': `# Lingkaran: x² + y² − 6x + 4y − 12 = 0
+analisis(x**2 + y**2 - 6*x + 4*y - 12)`,
+ 'Elips miring (ada suku xy)': `# x² + xy + y² − 3 = 0 (sumbu terputar)
+analisis(x**2 + x*y + y**2 - 3)`,
+ 'Hiperbola xy = 4': `analisis(x*y - 4)`,
+ 'Dari definisi fokus–direktriks': `# Titik P(x,y) dengan PF = e · PD
+# F(2,0), direktriks x = 8, e = 1/2
+e = Rational(1, 2)
+persamaan = (x - 2)**2 + y**2 - e**2 * (x - 8)**2
+tex(Eq(persamaan, 0), 'Dari PF² = e²·PD²:')
+analisis(persamaan)`,
+ 'Kendali GeoGebra langsung': `# Gabungkan SymPy dengan perintah GeoGebra
+hapus()
+for k in range(1, 5):
+    r = Rational(k, 2)
+    ggb(f"c{k}: x^2/({r**2}) + y^2/({(r**2)/2}) = 1")
+teks("Empat elips dengan e yang sama, ukuran berbeda.")
+tex(Eq(Symbol('e'), sqrt(1 - Rational(1, 2))), 'Eksentrisitas:')
+ggb_zoom(0.0, 0.0, 3.0)`,
+ 'LaTeX di dalam GeoGebra': `# Tampilkan LaTeX sebuah objek langsung di kanvas GeoGebra
+hapus()
+ggb("A=(1,2)")
+ggb("f(x)=x^2/4")
+tampil_lateks('teks1', 'f', -4, 6)
+tampil_lateks('teks2', 'A', 2, 3)
+teks(_lateks('f'))
+_gg('setColor', 'f', 220, 40, 40)`
+};
+
+const $ = s => document.querySelector(s);
+const out = $('#out'), stat = $('#stat');
+let py = null, ggbApi = null;
+let ggbSiap; const ggbMenunggu = new Promise(r => ggbSiap = r);
+
+window.show_tex = s => { const d = document.createElement('div'); d.className = 'tx'; out.appendChild(d); katex.render(s, d, {displayMode: true, throwOnError: false}); };
+window.show_text = (s, c) => { const p = document.createElement('p'); p.className = c || 'stdout'; p.textContent = s; out.appendChild(p); };
+window.ggb_cmd = c => { if (ggbApi && !ggbApi.evalCommand(c)) console.warn('GeoGebra menolak:', c); };
+window.ggb_coba = (tipe, ...par) => {
+  if (!ggbApi) return;
+  try { return ggbApi[tipe](...par); }
+  catch (e) { console.warn('GeoGebra gagal:', tipe, e); }
+};
+window.warna = (...par) => {
+  if (!ggbApi) return;
+  try { return ggbApi['setColor'](...par); }
+  catch (e) { console.warn('GeoGebra gagal:', tipe, e); }
+};
+window.ukuran = (...par) => {
+  if (!ggbApi) return;
+  try { return ggbApi['setPointSize'](...par); }
+  catch (e) { console.warn('GeoGebra gagal:', tipe, e); }
+};
+window.ggb_lateks = (tipe, par) => {
+  if (!ggbApi) return;
+  try { return ggbApi[tipe](par); }
+  catch (e) { console.warn('GeoGebra gagal:', tipe, e); }
+};
+window.ggb_latekspos = (nama, c, ...par) => {
+  if (!ggbApi) return;
+  try { return ggbApi.evalCommand(nama + "=Text(" + c + ",(" + par[0] + "," + par[1] + "),true,true)"); }
+  catch (e) { console.warn('GeoGebra gagal:', nama, e); }
+};
+window.ggb_reset = () => { if (ggbApi) { ggbApi.reset(); ggbApi.setAxesVisible(true, true); ggbApi.setGridVisible(true); } };
+window.ggb_zoom = (cx, cy, r) => {
+  if (!ggbApi) return;
+  const b = $('#ggb'), k = b.clientWidth / b.clientHeight;
+  const hx = k >= 1 ? r * k : r, hy = k >= 1 ? r : r / k;
+  ggbApi.setCoordSystem(cx - hx, cx + hx, cy - hy, cy + hy);
+};
+
+document.querySelectorAll('[data-tex]').forEach(e => katex.render(e.dataset.tex, e, {throwOnError: false}));
+for (const k of Object.keys(CONTOH)) $('#contoh').add(new Option(k, k));
+const muat = () => { $('#code').value = CONTOH[$('#contoh').value]; };
+$('#contoh').onchange = muat; muat();
+
+function initGgb() {
+  if (typeof GGBApplet === 'undefined') { stat.textContent = '· GeoGebra gagal dimuat (cek internet)'; ggbSiap(); return; }
+  const b = $('#ggb');
+  new GGBApplet({appName: 'classic', width: b.clientWidth, height: b.clientHeight, perspective: 'G',
+    showToolBar: false, showAlgebraInput: false, showMenuBar: false, enableRightClick: false, showZoomButtons: true,
+    appletOnLoad: api => { ggbApi = api; api.setAxesVisible(true, true); api.setGridVisible(true); ggbSiap(); }}, true).inject('ggb');
+  window.addEventListener('resize', () => { if (ggbApi) ggbApi.setSize($('#ggb').clientWidth, $('#ggb').clientHeight); });
+}
+
+async function initPy() {
+  try {
+    stat.textContent = '· memuat Python dan SymPy…';
+    py = await loadPyodide();
+    py.setStdout({batched: s => show_text(s)});
+    py.setStderr({batched: s => show_text(s, 'err')});
+    await py.loadPackage('sympy');
+    await py.runPythonAsync(PRELUDE);
+    stat.textContent = '· menunggu GeoGebra…';
+    await ggbMenunggu;
+    stat.textContent = '· siap';
+    $('#run').disabled = false;
+  } catch (e) { stat.textContent = '· gagal memuat Python'; show_text(String(e), 'err'); }
+}
+
+async function jalankan() {
+  if (!py) return;
+  $('#run').disabled = true; out.innerHTML = '';
+  try { await py.runPythonAsync($('#code').value); }
+  catch (e) { show_text(String(e.message).split('\n').slice(-6).join('\n'), 'err'); }
+  $('#run').disabled = false;
+}
+
+$('#run').onclick = jalankan;
+$('#clr').onclick = () => { out.innerHTML = ''; ggb_reset(); };
+$('#code').addEventListener('keydown', ev => {
+  if (ev.key === 'Enter' && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); jalankan(); }
+  else if (ev.key === 'Tab') { ev.preventDefault(); const t = ev.target, s = t.selectionStart; t.setRangeText('    ', s, t.selectionEnd, 'end'); }
+});
+
+initGgb(); initPy();
+</script>
+</body>
+</html>
