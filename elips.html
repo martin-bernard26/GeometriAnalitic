@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Irisan Kerucut: Persamaan Elips</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Literata:wght@400;600&display=swap">
+<style>
+:root{--bg:#edf3f1;--surf:#fbfdfc;--ink:#12303f;--mut:#4d6672;--line:#c9d9d4;--accent:#0b7a86;--accent2:#d98a1f;--pt:#c2306b;--ok:#1f8a4c;--bad:#b3382c;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b22;--surf:#15262f;--ink:#e3eeee;--mut:#9db5bb;--line:#264250;--accent:#4fc3cf;--accent2:#f0b14f;--pt:#ff6fa3;--ok:#5fd08a;--bad:#ff8a7a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1b22;--surf:#15262f;--ink:#e3eeee;--mut:#9db5bb;--line:#264250;--accent:#4fc3cf;--accent2:#f0b14f;--pt:#ff6fa3;--ok:#5fd08a;--bad:#ff8a7a;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Literata,Georgia,serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3,.brand,nav a,button,.k{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+header.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:31;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1100px;margin:auto;display:flex;gap:18px;align-items:center;padding:10px 20px;overflow-x:auto}
+.brand{font-weight:800;font-size:1.1rem;color:var(--accent);white-space:nowrap}
+nav{display:flex;gap:4px}
+nav a{padding:6px 12px;border-radius:99px;color:var(--mut);text-decoration:none;font-weight:600;font-size:.92rem;white-space:nowrap}
+nav a.on{background:var(--accent);color:var(--bg)}
+#prog{height:3px;background:var(--accent2);width:0}
+main{max-width:1100px;margin:auto;padding:28px 20px 60px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.7rem;margin:0 0 6px}
+.lead{color:var(--mut);max-width:62ch;margin:0 0 22px}
+section{margin-top:54px}
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:1fr}}
+.panel{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:16px}
+canvas{display:block;width:100%;border-radius:10px;background:var(--surf);touch-action:none;cursor:grab}
+#sum{margin:10px 2px 0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:600;color:var(--pt)}
+.ctrl label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-top:10px}
+.ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{cursor:pointer;border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:8px;padding:8px 14px;font-weight:600;font-size:.95rem}
+button:hover,button.act{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:2px}
+#eq{min-height:3.2em;font-size:1.15rem;overflow-x:auto;text-align:center;margin:6px 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0;font-size:.95rem}
+dt{color:var(--mut)}dd{margin:0;font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pane{display:none}.pane.on{display:block}
+.pane ul{padding-left:20px;margin:8px 0}
+mjx-container{overflow-x:auto;overflow-y:hidden;max-width:100%}
+details{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:700;padding:10px 0}
+details[open] summary{color:var(--accent)}
+.q{margin-bottom:18px}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px}
+.q .opts button{text-align:left;color:var(--ink);border-color:var(--line);background:var(--bg)}
+.q .opts button:hover{border-color:var(--accent);background:var(--bg);color:var(--ink)}
+.q .opts button.ok{border-color:var(--ok);background:var(--ok);color:var(--bg)}
+.q .opts button.no{border-color:var(--bad);background:var(--bad);color:var(--bg)}
+.fb{margin-top:8px;font-size:.95rem;color:var(--mut)}
+#score{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:800;font-size:1.2rem;color:var(--accent)}
+footer{text-align:center;color:var(--mut);font-size:.9rem;padding:20px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]}};</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.js"></script>
+</head>
+<body>
+<header class="bar">
+<div class="in"><span class="brand">Elips</span>
+<nav id="nav"><a href="#lab" class="on">Laboratorium</a><a href="#baku">Persamaan baku</a><a href="#turunan">Turunan dan contoh</a><a href="#latihan">Latihan</a></nav></div>
+<div id="prog"></div>
+</header>
+<main>
+<h1>Persamaan Elips</h1>
+<p class="lead">Irisan kerucut yang tampak seperti lingkaran yang ditekan. Elips adalah himpunan titik P yang jumlah jaraknya ke dua titik tetap (fokus) selalu sama, yaitu 2a.</p>
+
+<section id="lab" style="margin-top:0">
+<div class="lab">
+<div class="panel">
+<canvas id="cv" aria-label="Grafik elips interaktif"></canvas>
+<div id="sum"></div>
+<p class="lead" style="margin:8px 0 0;font-size:.95rem">Seret titik merah di sepanjang elips. Jarak ke F₁ berubah, jarak ke F₂ ikut berubah, tetapi jumlahnya tetap.</p>
+</div>
+<div class="panel ctrl">
+<div id="eq" aria-live="polite"></div>
+<label>Jari-jari mendatar (p)<output id="op"></output></label><input type="range" id="sp" min="1" max="8" value="5">
+<label>Jari-jari tegak (q)<output id="oq"></output></label><input type="range" id="sq" min="1" max="5" value="3">
+<label>Pusat h<output id="oh"></output></label><input type="range" id="sh" min="-3" max="3" value="0">
+<label>Pusat k<output id="ok"></output></label><input type="range" id="sk" min="-2" max="2" value="0">
+<div class="row"><button id="play">Putar titik</button><button id="reset">Atur ulang</button></div>
+<dl id="rd"></dl>
+</div>
+</div>
+</section>
+
+<section id="baku">
+<h2>Persamaan baku elips</h2>
+<p class="lead">Arah sumbu mayor ditentukan oleh penyebut yang lebih besar. Pilih bentuknya, lalu lihat langsung di laboratorium.</p>
+<div class="tabs" id="tabs"><button class="act" data-t="0">Pusat (0, 0), mendatar</button><button data-t="1">Pusat (0, 0), tegak</button><button data-t="2">Pusat (h, k)</button></div>
+<div class="panel">
+<div class="pane on"><p>Sumbu mayor sejajar sumbu-x:</p>\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1,\qquad a>b>0\]<ul><li>Fokus \((\pm c,0)\) dengan \(c^2=a^2-b^2\)</li><li>Puncak \((\pm a,0)\) dan \((0,\pm b)\)</li><li>Eksentrisitas \(e=\frac{c}{a}\), selalu \(0\le e<1\)</li></ul><button class="go" data-v="5,3,0,0">Lihat di laboratorium</button></div>
+<div class="pane"><p>Sumbu mayor sejajar sumbu-y:</p>\[\frac{x^2}{b^2}+\frac{y^2}{a^2}=1,\qquad a>b>0\]<ul><li>Fokus \((0,\pm c)\) dengan \(c^2=a^2-b^2\)</li><li>Puncak \((0,\pm a)\) dan \((\pm b,0)\)</li><li>Nilai a tetap yang terbesar, hanya posisinya yang pindah ke penyebut y</li></ul><button class="go" data-v="3,5,0,0">Lihat di laboratorium</button></div>
+<div class="pane"><p>Elips digeser sehingga pusatnya \((h,k)\):</p>\[\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1\quad(\text{mendatar})\]\[\frac{(x-h)^2}{b^2}+\frac{(y-k)^2}{a^2}=1\quad(\text{tegak})\]<ul><li>Fokus mendatar \((h\pm c,\,k)\), fokus tegak \((h,\,k\pm c)\)</li><li>Semua titik penting ikut bergeser sejauh \(h\) dan \(k\)</li></ul><button class="go" data-v="4,2,2,1">Lihat di laboratorium</button></div>
+</div>
+</section>
+
+<section id="turunan">
+<h2>Turunan dan contoh</h2>
+<details><summary>Dari definisi ke persamaan baku</summary>
+<p>Ambil \(F_1(-c,0)\), \(F_2(c,0)\), dan titik \(P(x,y)\) dengan \(PF_1+PF_2=2a\).</p>
+\[\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a\]
+<p>Pindahkan satu akar, kuadratkan, lalu sederhanakan:</p>
+\[a\sqrt{(x-c)^2+y^2}=a^2-cx\]
+<p>Kuadratkan sekali lagi:</p>
+\[(a^2-c^2)x^2+a^2y^2=a^2(a^2-c^2)\]
+<p>Misalkan \(b^2=a^2-c^2\), lalu bagi kedua ruas dengan \(a^2b^2\):</p>
+\[\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\]</details>
+<details><summary>Contoh: bentuk umum menjadi bentuk baku</summary>
+<p>Tentukan pusat dan fokus dari \(4x^2+9y^2-16x+18y-11=0\).</p>
+<p>Kelompokkan dan lengkapkan kuadrat:</p>
+\[4(x^2-4x)+9(y^2+2y)=11\]\[4(x-2)^2+9(y+1)^2=36\]\[\frac{(x-2)^2}{9}+\frac{(y+1)^2}{4}=1\]
+<p>Pusat \((2,-1)\), \(a=3\), \(b=2\), \(c=\sqrt{5}\). Fokus \((2\pm\sqrt{5},\,-1)\). Coba atur p = 3, q = 2, h = 2, k = −1 di laboratorium untuk memeriksanya.</p></details>
+<details><summary>Bentuk elips dan eksentrisitas</summary>
+<p>Semakin besar \(e=\frac{c}{a}\), semakin pipih elipsnya. Saat \(e=0\) kedua fokus berimpit di pusat dan elips menjadi lingkaran. Atur p = q di laboratorium untuk melihatnya.</p></details>
+</section>
+
+<section id="latihan">
+<h2>Latihan</h2>
+<p class="lead">Pilih jawaban, penjelasan langsung muncul. <span id="score">Skor 0 / 4</span></p>
+<div id="quiz"></div>
+</section>
+</main>
+<footer>Modul Irisan Kerucut: Persamaan Elips. Disusun oleh Martin Bernard, M.Pd., Pendidikan Matematika IKIP Siliwangi.</footer>
+
+<script>
+const $=s=>document.querySelector(s),fmt=v=>String(+v.toFixed(2));
+const D={p:5,q:3,h:0,k:0};const S={...D,t:0.8,play:false};
+const cv=$('#cv'),cx=cv.getContext('2d');let W,H,U;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const X=x=>W/2+x*U,Y=y=>H/2-y*U;
+function info(){const hor=S.p>=S.q,a=hor?S.p:S.q,b=hor?S.q:S.p,c=Math.sqrt(a*a-b*b);return{hor,a,b,c,e:c/a}}
+function foci(){const{hor,c}=info(),{h,k}=S;return hor?[[h-c,k],[h+c,k]]:[[h,k-c],[h,k+c]]}
+function fit(){const r=devicePixelRatio||1;W=cv.clientWidth;H=Math.round(W*.68);cv.style.height=H+'px';cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);U=W/22;draw()}
+function dot(x,y,r,col){cx.beginPath();cx.arc(X(x),Y(y),r,0,7);cx.fillStyle=col;cx.fill()}
+function txt(s,x,y,col){cx.fillStyle=col;cx.font='600 14px "Bricolage Grotesque",system-ui,sans-serif';cx.fillText(s,X(x)+8,Y(y)-8)}
+function draw(){
+const{p,q,h,k,t}=S,I=info(),line=css('--line'),ink=css('--ink'),ac=css('--accent'),a2=css('--accent2'),pt=css('--pt');
+cx.clearRect(0,0,W,H);cx.lineWidth=1;cx.strokeStyle=line;cx.beginPath();
+for(let i=-11;i<=11;i++){cx.moveTo(X(i),0);cx.lineTo(X(i),H)}
+for(let j=-8;j<=8;j++){cx.moveTo(0,Y(j));cx.lineTo(W,Y(j))}
+cx.stroke();cx.strokeStyle=ink;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.moveTo(X(0),0);cx.lineTo(X(0),H);cx.stroke();
+cx.beginPath();for(let i=0;i<=160;i++){const u=i/160*6.2832,x=X(h+p*Math.cos(u)),y=Y(k+q*Math.sin(u));i?cx.lineTo(x,y):cx.moveTo(x,y)}
+cx.closePath();cx.fillStyle=ac+'22';cx.fill();cx.strokeStyle=ac;cx.lineWidth=3;cx.stroke();
+cx.setLineDash([6,5]);cx.lineWidth=1.5;cx.strokeStyle=mut=css('--mut');cx.beginPath();
+cx.moveTo(X(h-p),Y(k));cx.lineTo(X(h+p),Y(k));cx.moveTo(X(h),Y(k-q));cx.lineTo(X(h),Y(k+q));cx.stroke();cx.setLineDash([]);
+const F=foci(),P=[h+p*Math.cos(t),k+q*Math.sin(t)];
+cx.strokeStyle=pt;cx.lineWidth=2;cx.beginPath();F.forEach(f=>{cx.moveTo(X(f[0]),Y(f[1]));cx.lineTo(X(P[0]),Y(P[1]))});cx.stroke();
+dot(h,k,4,ink);F.forEach((f,i)=>{dot(f[0],f[1],7,a2);txt('F'+(i?'₂':'₁'),f[0],f[1],ink)});
+dot(P[0],P[1],9,pt);txt('P',P[0],P[1],pt);
+const d=F.map(f=>Math.hypot(P[0]-f[0],P[1]-f[1]));
+$('#sum').textContent=`PF₁ = ${fmt(d[0])}   PF₂ = ${fmt(d[1])}   jumlah = ${fmt(d[0]+d[1])} = 2a`;
+}
+function term(v,s){return s===0?v:s>0?`(${v}-${s})`:`(${v}+${-s})`}
+let mjT;function eqn(){const{p,q,h,k}=S;const L=`\\[\\frac{${term('x',h)}^2}{${p*p}}+\\frac{${term('y',k)}^2}{${q*q}}=1\\]`;
+clearTimeout(mjT);mjT=setTimeout(()=>{const e=$('#eq');e.innerHTML=L;if(window.MathJax&&MathJax.typesetPromise){MathJax.typesetClear([e]);MathJax.typesetPromise([e])}},120)}
+function read(){const{h,k,p,q}=S,I=info(),F=foci(),V=I.hor?[[h-I.a,k],[h+I.a,k]]:[[h,k-I.a],[h,k+I.a]];
+const pr=a=>`(${fmt(a[0])}, ${fmt(a[1])})`;
+$('#rd').innerHTML=`<dt>Pusat</dt><dd>${pr([h,k])}</dd><dt>a, b, c</dt><dd>${I.a}, ${I.b}, ${fmt(I.c)}</dd><dt>Fokus</dt><dd>${pr(F[0])} dan ${pr(F[1])}</dd><dt>Puncak</dt><dd>${pr(V[0])} dan ${pr(V[1])}</dd><dt>Eksentrisitas</dt><dd>${fmt(I.e)}${p===q?' (lingkaran)':''}</dd><dt>Latus rectum</dt><dd>${fmt(2*I.b*I.b/I.a)}</dd><dt>Arah sumbu mayor</dt><dd>${p===q?'tidak ada':I.hor?'mendatar':'tegak'}</dd>`}
+function upd(){['p','q','h','k'].forEach(n=>{$('#s'+n).value=S[n];$('#o'+(n==='k'?'k':n)).textContent=S[n]});$('#ok').textContent=S.k;read();eqn();draw()}
+['p','q','h','k'].forEach(n=>$('#s'+n).addEventListener('input',e=>{S[n]=+e.target.value;upd()}));
+$('#reset').onclick=()=>{Object.assign(S,D);upd()};
+$('#play').onclick=e=>{S.play=!S.play;e.target.classList.toggle('act',S.play);e.target.textContent=S.play?'Hentikan':'Putar titik'};
+const mq=matchMedia('(prefers-reduced-motion:reduce)');
+(function loop(){if(S.play&&!mq.matches){S.t+=.015;draw()}requestAnimationFrame(loop)})();
+let drag=false;const mv=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-W/2)/U,y=-(e.clientY-r.top-H/2)/U;S.t=Math.atan2((y-S.k)/S.q,(x-S.h)/S.p);draw()};
+cv.addEventListener('pointerdown',e=>{drag=true;cv.setPointerCapture(e.pointerId);S.play=false;$('#play').classList.remove('act');$('#play').textContent='Putar titik';mv(e)});
+cv.addEventListener('pointermove',e=>{if(drag)mv(e)});cv.addEventListener('pointerup',()=>drag=false);
+addEventListener('resize',fit);matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+/* tab */
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('act',x===b));document.querySelectorAll('.pane').forEach((x,i)=>x.classList.toggle('on',i==b.dataset.t))});
+document.querySelectorAll('.go').forEach(b=>b.onclick=()=>{const v=b.dataset.v.split(',').map(Number);[S.p,S.q,S.h,S.k]=v;upd();$('#lab').scrollIntoView()});
+/* kuis */
+const Q=[
+['Elips berpusat di O(0,0), fokus \\((\\pm4,0)\\), dan panjang sumbu mayor 10. Persamaannya?',['\\(\\frac{x^2}{25}+\\frac{y^2}{16}=1\\)','\\(\\frac{x^2}{25}+\\frac{y^2}{9}=1\\)','\\(\\frac{x^2}{9}+\\frac{y^2}{25}=1\\)','\\(\\frac{x^2}{100}+\\frac{y^2}{84}=1\\)'],1,'2a = 10 sehingga a = 5. Karena c = 4, maka b² = 25 − 16 = 9. Fokus di sumbu-x, jadi 25 berada di bawah x².'],
+['Koordinat fokus elips \\(\\frac{x^2}{16}+\\frac{y^2}{25}=1\\) adalah ...',['\\((0,\\pm3)\\)','\\((\\pm3,0)\\)','\\((0,\\pm9)\\)','\\((\\pm9,0)\\)'],0,'Penyebut terbesar (25) ada pada y², jadi sumbu mayor tegak. c² = 25 − 16 = 9, c = 3, fokus (0, ±3).'],
+['Pusat dan panjang sumbu mayor elips \\(\\frac{(x+1)^2}{4}+\\frac{(y-3)^2}{16}=1\\) adalah ...',['\\((1,-3)\\) dan 8','\\((-1,3)\\) dan 4','\\((-1,3)\\) dan 8','\\((-1,3)\\) dan 16'],2,'Pusat (−1, 3). Penyebut terbesar 16 sehingga a = 4 dan sumbu mayor = 2a = 8.'],
+['Eksentrisitas elips \\(9x^2+25y^2=225\\) adalah ...',['\\(\\frac{3}{5}\\)','\\(\\frac{5}{4}\\)','\\(\\frac{16}{25}\\)','\\(\\frac{4}{5}\\)'],3,'Bagi dengan 225: x²/25 + y²/9 = 1. a = 5, c = √(25 − 9) = 4, sehingga e = 4/5.']];
+let sc=0,dn=0;const qz=$('#quiz');
+Q.forEach((q,i)=>{const d=document.createElement('div');d.className='q panel';d.innerHTML=`<div><strong>Soal ${i+1}.</strong> ${q[0]}</div><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="fb"></div>`;
+d.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(d.dataset.done)return;d.dataset.done=1;const j=+b.dataset.j,ok=j===q[2];b.classList.add(ok?'ok':'no');if(!ok)d.querySelectorAll('.opts button')[q[2]].classList.add('ok');
+d.querySelector('.fb').textContent=(ok?'Benar. ':'Belum tepat. ')+q[3];dn++;if(ok)sc++;$('#score').textContent=`Skor ${sc} / 4`+(dn==4?' (selesai)':'')});qz.appendChild(d)});
+/* nav dan progres */
+const ids=['lab','baku','turunan','latihan'];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-30% 0px -60% 0px'});
+ids.forEach(i=>io.observe($('#'+i)));
+addEventListener('scroll',()=>{const d=document.documentElement;$('#prog').style.width=(100*d.scrollTop/(d.scrollHeight-d.clientHeight||1))+'%'},{passive:true});
+fit();upd();
+addEventListener('load',()=>{if(window.MathJax&&MathJax.startup)MathJax.startup.promise.then(()=>{MathJax.typesetPromise();eqn()})});
+</script>
+</body>
+</html>
