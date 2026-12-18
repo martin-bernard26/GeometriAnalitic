@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>30 Soal Pilihan Ganda Geometri Analitik</title>
+<meta name="claude:search" content="Kuis interaktif 30 soal pilihan ganda Geometri Analitik dalam bahasa Indonesia: jarak, garis, lingkaran, parabola, elips, hiperbola. Pilih jawaban lalu periksa skor. Opsi jawaban diacak setiap kali diulang.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2433;--mu:#5d6679;--bd:#d9deea;--ac:#3355d6;--ok:#1b8a4b;--okb:#e2f6ea;--no:#c63636;--nob:#fde8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141824;--card:#1e2435;--tx:#e8ecf6;--mu:#9aa4bb;--bd:#34405a;--ac:#7f99ff;--ok:#5fd18d;--okb:#17332380;--no:#ff8585;--nob:#3b1d1d80}}
+:root[data-theme="dark"]{--bg:#141824;--card:#1e2435;--tx:#e8ecf6;--mu:#9aa4bb;--bd:#34405a;--ac:#7f99ff;--ok:#5fd18d;--okb:#17332380;--no:#ff8585;--nob:#3b1d1d80}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:8px 0 4px}
+.sub{color:var(--mu);margin:0 0 12px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.track{height:8px;background:var(--bd);border-radius:6px;overflow:hidden}
+#fill{height:100%;width:0;background:var(--ac);transition:width .2s}
+#cnt{font-size:.85rem;color:var(--mu);margin-top:4px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0}
+.q p{margin:0 0 10px;font-weight:600}
+label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border:1px solid var(--bd);border-radius:8px;margin:6px 0;cursor:pointer}
+label:hover{border-color:var(--ac)}
+input{margin-top:5px}
+.ok{background:var(--okb);border-color:var(--ok)}
+.no{background:var(--nob);border-color:var(--no)}
+.fb{font-size:.9rem;margin-top:6px;color:var(--mu)}
+button{font:inherit;padding:11px 18px;border-radius:10px;border:0;background:var(--ac);color:#fff;cursor:pointer;margin:6px 8px 6px 0}
+button.s{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+#res{display:none;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:12px 0;font-size:1.1rem}
+</style>
+</head>
+<body>
+<main>
+<h1>30 Soal Pilihan Ganda Geometri Analitik</h1>
+<p class="sub">Pilih satu jawaban tiap soal, lalu tekan “Periksa Jawaban”.</p>
+<div class="bar"><div class="track"><div id="fill"></div></div><div id="cnt">Terjawab 0 dari 30</div></div>
+<div id="qs"></div>
+<div id="res"></div>
+<button id="chk">Periksa Jawaban</button><button id="rst" class="s">Ulangi (acak opsi)</button>
+</main>
+<script>
+// Format: [soal, jawaban benar, salah1, salah2, salah3]
+const D=[
+["Jarak titik A(1, 2) dan B(4, 6) adalah ….","5","4","6","7"],
+["Titik tengah ruas garis dengan ujung (2, −4) dan (8, 6) adalah ….","(5, 1)","(10, 2)","(6, −1)","(3, 5)"],
+["Gradien garis yang melalui (1, 3) dan (3, 9) adalah ….","3","2","4","6"],
+["Persamaan garis bergradien 2 yang melalui (1, 3) adalah ….","y = 2x + 1","y = 2x + 3","y = x + 2","y = 2x − 1"],
+["Luas segitiga yang dibatasi garis 3x + 4y = 12 dan kedua sumbu koordinat adalah ….","6","12","7","3"],
+["Jarak titik (3, 4) ke garis 3x + 4y − 5 = 0 adalah ….","4","2","3","5"],
+["Garis yang melalui (0, 1) dan sejajar 2x − y + 3 = 0 adalah ….","2x − y + 1 = 0","2x − y − 1 = 0","x + 2y − 2 = 0","2x + y − 1 = 0"],
+["Garis yang melalui titik asal dan tegak lurus y = ½x + 1 adalah ….","y = −2x","y = 2x","y = −½x","y = ½x"],
+["Persamaan lingkaran berpusat di (0, 0) dengan jari-jari 5 adalah ….","x² + y² = 25","x² + y² = 5","x² + y² = 10","x² + y² = 50"],
+["Lingkaran (x − 2)² + (y + 3)² = 16 memiliki pusat dan jari-jari ….","(2, −3) dan 4","(−2, 3) dan 4","(2, −3) dan 16","(−2, 3) dan 16"],
+["Lingkaran x² + y² − 6x + 4y − 3 = 0 memiliki pusat dan jari-jari ….","(3, −2) dan 4","(−3, 2) dan 4","(3, −2) dan 16","(6, −4) dan 4"],
+["Lingkaran berpusat di (3, 4) dan melalui titik asal memiliki persamaan ….","(x − 3)² + (y − 4)² = 25","(x − 3)² + (y − 4)² = 5","(x − 3)² + (y − 4)² = 10","(x − 3)² + (y − 4)² = 49"],
+["Persamaan garis singgung lingkaran x² + y² = 25 di titik (3, 4) adalah ….","3x + 4y = 25","4x + 3y = 25","3x − 4y = 25","x + y = 7"],
+["Titik (4, 3) terhadap lingkaran x² + y² = 16 terletak ….","di luar lingkaran","di dalam lingkaran","pada lingkaran","tidak dapat ditentukan"],
+["Koordinat fokus parabola y² = 8x adalah ….","(2, 0)","(1, 0)","(4, 0)","(8, 0)"],
+["Persamaan direktriks parabola x² = −12y adalah ….","y = 3","y = −3","x = 3","x = −3"],
+["Parabola berpuncak di (0, 0) dan berfokus di (0, 2) memiliki persamaan ….","x² = 8y","x² = 2y","x² = 4y","y² = 8x"],
+["Panjang sumbu mayor elips x²/25 + y²/9 = 1 adalah ….","10","5","6","8"],
+["Koordinat fokus elips x²/25 + y²/9 = 1 adalah ….","(±4, 0)","(±3, 0)","(±5, 0)","(0, ±4)"],
+["Eksentrisitas elips x²/25 + y²/9 = 1 adalah ….","4/5","3/5","5/4","4/3"],
+["Persamaan asimtot hiperbola x²/16 − y²/9 = 1 adalah ….","y = ± (3/4)x","y = ± (4/3)x","y = ± (9/16)x","y = ± (16/9)x"],
+["Koordinat fokus hiperbola x²/16 − y²/9 = 1 adalah ….","(±5, 0)","(±7, 0)","(±4, 0)","(0, ±5)"],
+["Jarak titik (−1, 2) dan (5, 10) adalah ….","10","8","12","14"],
+["Titik P membagi ruas A(1, 2) dan B(7, 8) dengan AP : PB = 1 : 2. Koordinat P adalah ….","(3, 4)","(4, 5)","(5, 6)","(2, 3)"],
+["Titik berat segitiga dengan titik sudut (0, 0), (6, 0), dan (0, 9) adalah ….","(2, 3)","(3, 9/2)","(6, 9)","(3, 3)"],
+["Luas segitiga dengan titik sudut (0, 0), (4, 0), dan (0, 6) adalah ….","12","10","24","6"],
+["Sudut antara garis y = x + 2 dan y = −x + 1 adalah ….","90°","30°","45°","60°"],
+["Titik potong garis y = x + 1 dan 2x + y = 7 adalah ….","(2, 3)","(1, 2)","(3, 4)","(2, 4)"],
+["Lingkaran berdiameter ruas dengan ujung A(−1, 2) dan B(5, −2) memiliki persamaan ….","(x − 2)² + y² = 13","(x − 2)² + y² = 52","(x + 2)² + y² = 13","(x − 2)² + (y − 2)² = 13"],
+["Jarak antara garis sejajar x + y = 1 dan x + y = 5 adalah ….","2√2","4","√2","2"]
+];
+const L="ABCD";let Q=[];
+const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function build(){
+  Q=D.map(d=>({t:d[0],c:d[1],o:sh(d.slice(1))}));
+  const box=document.getElementById("qs");box.innerHTML="";
+  Q.forEach((q,i)=>{
+    const el=document.createElement("div");el.className="q";
+    const p=document.createElement("p");p.textContent=(i+1)+". "+q.t;el.appendChild(p);
+    q.o.forEach((o,k)=>{
+      const lb=document.createElement("label");
+      const r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=o;r.onchange=upd;
+      const s=document.createElement("span");s.textContent=L[k]+". "+o;
+      lb.append(r,s);el.appendChild(lb);
+    });
+    const fb=document.createElement("div");fb.className="fb";el.appendChild(fb);
+    box.appendChild(el);
+  });
+  const res=document.getElementById("res");res.style.display="none";upd();
+}
+function upd(){
+  const n=Q.filter((q,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;
+  document.getElementById("fill").style.width=(n/30*100)+"%";
+  document.getElementById("cnt").textContent="Terjawab "+n+" dari 30";
+}
+document.getElementById("chk").onclick=()=>{
+  let sc=0;
+  document.querySelectorAll(".q").forEach((el,i)=>{
+    const q=Q[i],sel=document.querySelector('input[name="q'+i+'"]:checked');
+    el.querySelectorAll("label").forEach(lb=>{
+      lb.classList.remove("ok","no");
+      const v=lb.querySelector("input").value;
+      if(v===q.c)lb.classList.add("ok");
+      else if(sel&&sel.value===v)lb.classList.add("no");
+    });
+    const fb=el.querySelector(".fb");
+    if(sel&&sel.value===q.c){sc++;fb.textContent="Benar."}
+    else fb.textContent=sel?"Kurang tepat. Jawaban benar: "+q.c:"Belum dijawab. Jawaban benar: "+q.c;
+  });
+  const res=document.getElementById("res");
+  res.style.display="block";res.textContent="Skor Anda: "+sc+" dari 30 ("+Math.round(sc/30*100)+")";
+  res.scrollIntoView({behavior:"smooth",block:"center"});
+};
+document.getElementById("rst").onclick=()=>{build();window.scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
