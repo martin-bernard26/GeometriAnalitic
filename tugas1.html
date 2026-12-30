@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pengumpulan Tugas Kelompok</title>
+<style>
+  :root{--bg:#eef2f7;--kertas:#fff;--teks:#172033;--redup:#56627a;--garis:#c5cedd;--utama:#1f4fbf;--salah:#b3261e;--sukses:#17693a;color-scheme:light}
+  @media (prefers-color-scheme:dark){:root{--bg:#10151f;--kertas:#19202d;--teks:#e9eef8;--redup:#a7b2c8;--garis:#38445a;--utama:#86a8ff;--salah:#ff9a92;--sukses:#7ed6a0;color-scheme:dark}}
+  *{box-sizing:border-box}
+  body{margin:0;padding:24px 16px;background:var(--bg);color:var(--teks);font:16px/1.5 system-ui,sans-serif}
+  main{max-width:560px;margin:auto;background:var(--kertas);border-top:8px solid var(--utama);border-radius:6px;padding:28px 24px}
+  h1{margin:0 0 4px;font-size:1.6rem;line-height:1.25}
+  p{margin:0 0 20px;color:var(--redup)}
+  label{display:block;font-weight:600;margin:16px 0 6px}
+  input{width:100%;padding:11px 12px;font:inherit;color:var(--teks);background:var(--kertas);border:1px solid var(--garis);border-radius:5px}
+  input:focus,button:focus-visible{outline:3px solid var(--utama);outline-offset:1px}
+  button{width:100%;margin-top:24px;padding:13px;font:600 1rem system-ui,sans-serif;border:0;border-radius:5px;background:var(--utama);color:var(--kertas);cursor:pointer}
+  button:disabled{opacity:.6;cursor:wait}
+  #status{margin:16px 0 0;font-weight:600;color:var(--sukses)}
+  #status.salah{color:var(--salah)}
+</style>
+</head>
+<body>
+<main>
+  <h1>Pengumpulan Tugas Kelompok</h1>
+  <p>Isi semua kolom. Pastikan setiap link bisa dibuka oleh dosen.</p>
+
+  <form id="formTugas">
+    <label for="nama">Nama kelompok</label>
+    <input id="nama" required placeholder="Contoh: Kelompok 1 atau nama kelompok">
+
+    <label for="kelas">Kelas</label>
+    <input id="kelas" required placeholder="Contoh: 2023B1">
+
+    <label for="paper">Link paper</label>
+    <input id="paper" type="url" required placeholder="https://drive.google.com/...">
+
+    <label for="video">Link video</label>
+    <input id="video" type="url" required placeholder="https://youtu.be/...">
+
+    <label for="foto">Link foto kegiatan</label>
+    <input id="foto" type="url" required placeholder="https://drive.google.com/...">
+
+    <button id="tombol" type="submit">Kirim tugas</button>
+    <div id="status" role="status"></div>
+  </form>
+</main>
+
+<script>
+// ===== GANTI dengan "link terisi otomatis" dari Google Form Anda =====
+const LINK_PREFILL = "https://docs.google.com/forms/d/e/1FAIpQLSeSp2w2XAdgDziRRjqeXb4eShCprsiGjV6dSHDqBWVOS2dEuA/viewform?usp=pp_url&entry.1866960858=nama&entry.2047561800=kelas&entry.643064831=paper&entry.1918893449=video&entry.1076155612=foto";
+// =====================================================================
+
+const form = document.getElementById("formTugas");
+const tombol = document.getElementById("tombol");
+const statusEl = document.getElementById("status");
+const kolom = ["nama", "kelas", "paper", "video", "foto"];
+
+// Membaca alamat form dan ID entry dari link prefill
+function bacaKonfigurasi() {
+  try {
+    const url = new URL(LINK_PREFILL);
+    if (url.hostname !== "docs.google.com") return null;
+    const entry = {};
+    for (const [kunci, nilai] of url.searchParams) {
+      if (kunci.startsWith("entry.")) entry[nilai.trim().toLowerCase()] = kunci;
+    }
+    if (!kolom.every(k => entry[k])) return null;
+    return { aksi: url.origin + url.pathname.replace(/viewform$/, "formResponse"), entry };
+  } catch {
+    return null;
+  }
+}
+
+function tampilkan(pesan, salah = false) {
+  statusEl.textContent = pesan;
+  statusEl.className = salah ? "salah" : "";
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const config = bacaKonfigurasi();
+  if (!config) {
+    tampilkan("Form belum terhubung. Periksa LINK_PREFILL di dalam kode.", true);
+    return;
+  }
+
+  const data = new URLSearchParams();
+  for (const k of kolom) {
+    const nilai = document.getElementById(k).value.trim();
+    if (!nilai) {
+      tampilkan("Semua kolom wajib diisi.", true);
+      return;
+    }
+    data.append(config.entry[k], nilai);
+  }
+
+  tombol.disabled = true;
+  tampilkan("Mengirim...");
+  try {
+    // Google Form tidak mengizinkan balasan dibaca, sehingga memakai no-cors
+    await fetch(config.aksi, { method: "POST", mode: "no-cors", body: data });
+    form.reset();
+    tampilkan("Tugas sudah dikirim. Terima kasih.");
+  } catch {
+    tampilkan("Gagal mengirim. Periksa koneksi internet, lalu coba lagi.", true);
+  } finally {
+    tombol.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
